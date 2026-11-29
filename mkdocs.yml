@@ -1,0 +1,32 @@
+site_name: Helix
+site_description: A production-grade Event-Sourced CQRS platform in pure Python
+repo_url: https://github.com/helix/helix
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Getting Started: getting-started.md
+  - Event Store: event-store.md
+  - Projections: projections.md
+  - Sagas: sagas.md
+  - Temporal Queries: temporal-queries.md
+  - Observability: observability.md
+  - API Reference: api.md
+  - Bank Account Example: bank-account-example.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+
+plugins:
+  - search
