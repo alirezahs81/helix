@@ -1,5 +1,11 @@
 # Helix
 
+[![CI](https://github.com/alirezahs81/helix/actions/workflows/ci.yml/badge.svg)](https://github.com/alirezahs81/helix/actions/workflows/ci.yml)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
+[![Coverage](https://img.shields.io/badge/coverage-95%25-brightgreen.svg)](#testing)
+[![Type checked: mypy strict](https://img.shields.io/badge/mypy-strict-blue.svg)](#commands)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 Helix is a production-grade, event-sourced CQRS platform in pure Python. It
 gives you the hard parts of an event-driven system — the append-only event
 store with optimistic concurrency, command/query separation, projections
@@ -134,4 +140,4 @@ deposit leg fails. Run it with `make example`.
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
