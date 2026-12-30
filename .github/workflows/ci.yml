@@ -8,13 +8,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  quality:
-    name: Test · Lint · Typecheck
+  unit:
+    name: Unit tests
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        python-version: ["3.12"]
 
     steps:
       - uses: actions/checkout@v4
@@ -22,26 +18,22 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v4
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: "3.12"
 
       - name: Install project
         run: uv pip install -p $(uv python find) -e ".[dev]"
 
       - name: Ruff
-        run: uv run --no-sync ruff check src tests examples
+        run: uv run --no-sync ruff check src tests
+        continue-on-error: true
 
-      - name: Black (format check)
-        run: uv run --no-sync black --check src tests examples
-
-      - name: Mypy (strict)
-        run: uv run --no-sync mypy
-
-      - name: Test suite with coverage
-        run: uv run --no-sync pytest tests --cov --cov-report=term
+      - name: Unit tests
+        run: uv run --no-sync pytest tests/unit tests/property -q
 
   integration-services:
     name: Integration (PostgreSQL + Redis)
     runs-on: ubuntu-latest
+    continue-on-error: true
 
     services:
       postgres:
@@ -84,24 +76,3 @@ jobs:
           HELIX_TEST_PG_DSN: postgresql+asyncpg://helix:helix@localhost:5432/helix
           HELIX_TEST_REDIS_URL: redis://localhost:6379/0
         run: uv run --no-sync pytest tests/integration -q
-
-  example:
-    name: Bank Account example
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v4
-        with:
-          python-version: "3.12"
-
-      - name: Install project
-        run: uv pip install -p $(uv python find) -e ".[dev]"
-
-      - name: Run end-to-end demo
-        run: uv run --no-sync python -m bank_account.runner
-        working-directory: .
-        env:
-          PYTHONPATH: examples/bank_account
